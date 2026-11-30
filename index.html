@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sreejith CK weds Usha Narayanan — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Desktop Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Full-Screen Envelope Opening Reveal -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-label="Wedding Invitation Envelope">
+    <div class="envelope-stage" id="envelope-stage">
+      <div class="envelope-card">
+        <div class="envelope-inner-glow"></div>
+        <div class="envelope-body">
+          <div class="envelope-fold envelope-fold-left"></div>
+          <div class="envelope-fold envelope-fold-right"></div>
+          <div class="envelope-fold envelope-fold-bottom"></div>
+          <div class="envelope-flap" id="envelope-flap"></div>
+
+          <button type="button" class="wax-seal-btn" id="open-invite-btn" aria-label="Open Wedding Invitation">
+            <span class="wax-seal-ring">
+              <svg class="seal-feather" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 6C23 14 19 25 22 38C25 48 32 56 32 56C32 56 39 48 42 38C45 25 41 14 32 6Z" fill="url(#sealGrad)" stroke="#d9b98c" stroke-width="1.2"/>
+                <ellipse cx="32" cy="24" rx="5.5" ry="7.5" fill="#2e5f6e" stroke="#e8cfa3" stroke-width="1"/>
+                <ellipse cx="32" cy="24" rx="2.6" ry="3.8" fill="#172a46"/>
+                <path d="M32 56V32" stroke="#e8cfa3" stroke-width="1.2" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="sealGrad" x1="20" y1="6" x2="44" y2="56" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#8ec5b6"/>
+                    <stop offset="0.55" stop-color="#5d8e98"/>
+                    <stop offset="1" stop-color="#b796c2"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="wax-seal-hint">Tap to Open</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Invitation Scroll -->
+  <main class="invitation-shell" id="invitation-shell">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <img
+        src="assets/hero-radha-krishna.jpg"
+        alt="Radha and Krishna standing hand-in-hand beneath a Rajasthani archway"
+        class="hero-bg-image"
+      />
+      <div class="hero-top-scrim" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="peacock-feather reveal" data-delay="100"></div>
+
+        <p class="mantra reveal" data-delay="200">
+          || Shree Radhe Krishnaaya Namah ||
+        </p>
+
+        <div class="lotus-divider reveal" data-delay="260"></div>
+
+        <h1 class="couple-names reveal" data-delay="340">
+          <span class="bride-name">Sreejith CK</span>
+          <span class="weds-word">weds</span>
+          <span class="groom-name">Usha Narayanan</span>
+        </h1>
+
+        <div class="lotus-divider reveal" data-delay="420"></div>
+      </div>
+
+      <div class="section-fade-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. OUR FAMILIES SECTION -->
+    <section class="arch-section families-section" id="families">
+      <div class="pond-header-strip">
+        <img
+          src="assets/flute-lotus-pond.jpg"
+          alt="Lotus pond with floating diyas"
+          class="pond-strip-img"
+        />
+        <div class="pond-strip-fade"></div>
+      </div>
+
+      <div class="arch-card-wrapper">
+        <div class="scalloped-arch-card">
+          <div class="arch-floral-glow" aria-hidden="true"></div>
+          <div class="arch-svg-frame" aria-hidden="true"></div>
+
+          <div class="arch-card-inner">
+            <div class="peacock-feather reveal"></div>
+            <h2 class="script-heading reveal">Our Families</h2>
+            <div class="lotus-divider reveal"></div>
+
+            <p class="serif-lead italic reveal">
+              Mr. Sreedhara K &amp; Mrs. Shobha K cordially invite you with family to join the auspicious wedding ceremony of our son
+            </p>
+
+            <div class="family-block reveal">
+              <span class="family-relation">Groom &bull; Sreejith CK</span>
+              <p class="family-parents">
+                Mr. Sreedhara K &amp;<br />
+                Mrs. Shobha K
+              </p>
+              <p class="family-address">
+                Sreenilayam, Anugoor, Kasaragod<br />
+                <span class="family-note">N/o Mr. Ashokan K</span>
+              </p>
+            </div>
+
+            <div class="lotus-divider small reveal"></div>
+
+            <div class="family-block reveal">
+              <span class="family-relation">Bride &bull; Usha Narayanan</span>
+              <p class="family-parents">
+                Mr. Narayana Naik &amp;<br />
+                Mrs. Jayanthy
+              </p>
+              <p class="family-address">
+                Charaki House, Adoor, Kasaragod
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SCENIC FLUTE BRIDGE -->
+    <section class="scenic-bridge" aria-hidden="true">
+      <div class="bridge-fade-top"></div>
+      <img
+        src="assets/flute-lotus-pond.jpg"
+        alt="Krishna's flute with peacock feather and jasmine garland over a lotus pond"
+        class="bridge-img"
+      />
+      <div class="bridge-fade-bottom"></div>
+    </section>
+
+    <!-- 4. WEDDING EVENTS / ITINERARY SECTION -->
+    <section class="events-section" id="events">
+      <div class="events-header reveal">
+        <div class="peacock-feather"></div>
+        <h2 class="script-heading">Wedding Events</h2>
+        <div class="lotus-divider small"></div>
+      </div>
+
+      <div class="events-list">
+        <!-- Wedding -->
+        <article class="event-row reveal" data-delay="80">
+          <div class="event-icon" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <path d="M50 12L53 20H47L50 12Z" fill="#f5e3cc"/>
+              <path d="M20 38C28 24 39 20 50 20C61 20 72 24 80 38H20Z" stroke="#f5e3cc" stroke-width="1.8" fill="rgba(245,227,204,0.1)"/>
+              <path d="M24 38V82M76 38V82M38 38V82M62 38V82" stroke="#f5e3cc" stroke-width="1.7"/>
+              <path d="M16 82H84" stroke="#f5e3cc" stroke-width="2" stroke-linecap="round"/>
+              <path d="M24 44C32 52 40 52 50 44C60 52 68 52 76 44" stroke="#f5e3cc" stroke-width="1.4"/>
+              <path d="M44 82V66C44 62 47 60 50 60C53 60 56 62 56 66V82" stroke="#f5e3cc" stroke-width="1.4"/>
+            </svg>
+          </div>
+          <div class="event-details">
+            <h3 class="event-title">Wedding</h3>
+            <div class="event-meta">
+              <span>20 Dec 2026</span>
+              <span class="meta-sep">|</span>
+              <span>12:10 PM – 12:40 PM</span>
+            </div>
+            <p class="event-submeta">
+              Sunday &bull; 1202 Dhanu 5<br />
+              Sreepari Auditorium, Bovikanam
+            </p>
+          </div>
+        </article>
+
+        <!-- Reception -->
+        <article class="event-row reveal" data-delay="160">
+          <div class="event-icon" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="32" stroke="#f5e3cc" stroke-width="1.4" stroke-dasharray="3 3"/>
+              <circle cx="50" cy="50" r="24" stroke="#f5e3cc" stroke-width="1.6"/>
+              <circle cx="50" cy="50" r="9" stroke="#f5e3cc" stroke-width="1.5" fill="rgba(245,227,204,0.1)"/>
+              <path d="M50 18C54 28 54 34 50 41C46 34 46 28 50 18Z" stroke="#f5e3cc" stroke-width="1.4"/>
+              <path d="M50 82C54 72 54 66 50 59C46 66 46 72 50 82Z" stroke="#f5e3cc" stroke-width="1.4"/>
+              <path d="M18 50C28 46 34 46 41 50C34 54 28 54 18 50Z" stroke="#f5e3cc" stroke-width="1.4"/>
+              <path d="M82 50C72 46 66 46 59 50C66 54 72 54 82 50Z" stroke="#f5e3cc" stroke-width="1.4"/>
+              <path d="M27 27C36 31 40 35 43 43C35 40 31 36 27 27Z" stroke="#f5e3cc" stroke-width="1.3"/>
+              <path d="M73 73C64 69 60 65 57 57C65 60 69 64 73 73Z" stroke="#f5e3cc" stroke-width="1.3"/>
+              <path d="M73 27C69 36 65 40 57 43C60 35 64 31 73 27Z" stroke="#f5e3cc" stroke-width="1.3"/>
+              <path d="M27 73C31 64 35 60 43 57C40 65 36 69 27 73Z" stroke="#f5e3cc" stroke-width="1.3"/>
+              <circle cx="50" cy="50" r="3" fill="#f5e3cc"/>
+            </svg>
+          </div>
+          <div class="event-details">
+            <h3 class="event-title">Reception</h3>
+            <div class="event-meta">
+              <span>22 Dec 2026</span>
+              <span class="meta-sep">|</span>
+              <span>6:00 PM – 10:00 PM</span>
+            </div>
+            <p class="event-submeta">
+              Tuesday<br />
+              Royal Convention Centre, Chettumkuzhi,<br />
+              Kullu, Kerala – 671123
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Krishna playing flute overlooking the lotus pond -->
+      <div class="krishna-flute-scene">
+        <div class="scene-fade-top" aria-hidden="true"></div>
+        <img
+          src="assets/krishna-flute-pond.jpg"
+          alt="Lord Krishna playing the flute overlooking a twilight lotus pond"
+          class="scene-img"
+        />
+        <div class="scene-fade-bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 5. THE WEDDING CEREMONY SECTION -->
+    <section class="arch-section ceremony-section" id="ceremony">
+      <div class="arch-card-wrapper">
+        <div class="scalloped-arch-card ceremony-card">
+          <div class="arch-floral-glow" aria-hidden="true"></div>
+          <div class="arch-svg-frame" aria-hidden="true"></div>
+
+          <div class="arch-card-inner">
+            <div class="peacock-feather reveal"></div>
+            <h2 class="script-heading reveal">
+              The Wedding<br />Ceremony
+            </h2>
+            <div class="lotus-divider reveal"></div>
+
+            <p class="ceremony-request reveal">
+              WE REQUEST THE HONOUR OF<br />
+              YOUR GRACIOUS PRESENCE AS WE<br />
+              TIE THE KNOT
+            </p>
+
+            <!-- Bracketed Date & Time Badge -->
+            <div class="ceremony-badge reveal" data-delay="120">
+              <div class="badge-wing badge-left">
+                <span>SUNDAY</span>
+              </div>
+              <div class="badge-center">
+                <span class="badge-day">20</span>
+                <span class="badge-month">DEC</span>
+                <span class="badge-year">2026</span>
+              </div>
+              <div class="badge-wing badge-right">
+                <span>12:10 PM</span>
+              </div>
+            </div>
+
+            <p class="ceremony-muhurtham reveal">
+              12:10 PM to 12:40 PM &bull; 1202 Dhanu 5
+            </p>
+
+            <div class="lotus-divider small reveal"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glowing Floral Mandap with Radha & Krishna -->
+      <div class="mandap-scene">
+        <div class="scene-fade-top" aria-hidden="true"></div>
+        <img
+          src="assets/ceremony-mandap.jpg"
+          alt="Radha and Krishna seated facing a glowing fairy-lit floral wedding mandap"
+          class="scene-img"
+        />
+        <div class="scene-fade-bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 6. VENUE & LOCATION SECTION -->
+    <section class="arch-section venue-section" id="venue">
+      <div class="arch-card-wrapper">
+        <div class="scalloped-arch-card venue-card">
+          <div class="arch-floral-glow" aria-hidden="true"></div>
+          <div class="arch-svg-frame" aria-hidden="true"></div>
+
+          <div class="arch-card-inner">
+            <div class="peacock-feather reveal"></div>
+            <h2 class="script-heading reveal">Venue &amp; Location</h2>
+
+            <!-- Heritage Palace Line-Art -->
+            <div class="palace-line-art reveal" aria-hidden="true">
+              <svg viewBox="0 0 280 110" fill="none">
+                <path d="M22 92V68M12 72C12 58 32 58 32 72C32 78 12 78 12 72Z" stroke="#f5e3cc" stroke-width="1.2"/>
+                <path d="M258 92V68M248 72C248 58 268 58 268 72C268 78 248 78 248 72Z" stroke="#f5e3cc" stroke-width="1.2"/>
+                <rect x="44" y="54" width="192" height="38" stroke="#f5e3cc" stroke-width="1.3"/>
+                <path d="M36 92H244" stroke="#f5e3cc" stroke-width="1.6"/>
+                <path d="M110 54V38H170V54" stroke="#f5e3cc" stroke-width="1.3"/>
+                <path d="M118 38C118 22 162 22 162 38" stroke="#f5e3cc" stroke-width="1.3"/>
+                <path d="M140 16V24" stroke="#f5e3cc" stroke-width="1.4"/>
+                <path d="M56 54V42H80V54M60 42C60 32 76 32 76 42" stroke="#f5e3cc" stroke-width="1.2"/>
+                <path d="M200 54V42H224V54M204 42C204 32 220 32 220 42" stroke="#f5e3cc" stroke-width="1.2"/>
+                <path d="M130 92V70C130 64 150 64 150 70V92" stroke="#f5e3cc" stroke-width="1.4"/>
+                <path d="M96 92V74C96 69 110 69 110 74V92" stroke="#f5e3cc" stroke-width="1.2"/>
+                <path d="M170 92V74C170 69 184 69 184 74V92" stroke="#f5e3cc" stroke-width="1.2"/>
+                <path d="M62 92V74C62 69 74 69 74 74V92" stroke="#f5e3cc" stroke-width="1.2"/>
+                <path d="M206 92V74C206 69 218 69 218 74V92" stroke="#f5e3cc" stroke-width="1.2"/>
+              </svg>
+            </div>
+
+            <!-- Map Pin -->
+            <div class="map-pin reveal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" stroke="#f5e3cc" stroke-width="1.6" fill="rgba(245,227,204,0.18)"/>
+                <circle cx="12" cy="9" r="2.6" fill="#f5e3cc"/>
+              </svg>
+            </div>
+
+            <span class="venue-tag reveal">Wedding Venue</span>
+            <h3 class="venue-name reveal">
+              Sreepari Auditorium
+            </h3>
+            <p class="venue-city italic reveal">Bovikanam, Kasaragod</p>
+
+            <div class="lotus-divider small reveal"></div>
+
+            <span class="venue-tag reveal">Reception Venue</span>
+            <h3 class="venue-name reception-venue reveal">
+              Royal Convention Centre
+            </h3>
+            <p class="venue-city italic reveal">
+              Chettumkuzhi, Kullu, Kerala – 671123
+            </p>
+
+            <div class="lotus-divider small reveal"></div>
+
+            <!-- Octagonal Scalloped QR Frame -->
+            <a
+              href="https://maps.google.com/?q=Sreepari+Auditorium+Bovikanam+Kasaragod"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="qr-scallop-link reveal"
+              aria-label="Open Sreepari Auditorium location in Google Maps"
+            >
+              <div class="qr-scallop-frame">
+                <svg class="qr-scallop-border" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                  <path
+                    d="M100 10C115 10 122 22 135 22C148 22 158 32 164 42C170 52 178 60 178 73C178 86 190 92 190 100C190 108 178 114 178 127C178 140 170 148 164 158C158 168 148 178 135 178C122 178 115 190 100 190C85 190 78 178 65 178C52 178 42 168 36 158C30 148 22 140 22 127C22 114 10 108 10 100C10 92 22 86 22 73C22 60 30 52 36 42C42 32 52 22 65 22C78 22 85 10 100 10Z"
+                    stroke="#f5e3cc"
+                    stroke-width="1.6"
+                    fill="rgba(104, 70, 112, 0.45)"
+                  />
+                </svg>
+                <div class="qr-inner">
+                  <div id="qr-code-container" class="qr-code-box"></div>
+                  <span class="qr-label">Scan for Location</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Illuminated Palace Entrance Footer -->
+      <footer class="palace-footer">
+        <div class="scene-fade-top" aria-hidden="true"></div>
+        <img
+          src="assets/palace-footer.jpg"
+          alt="Illuminated heritage palace wedding entrance reflecting in a lotus pond"
+          class="footer-img"
+        />
+        <div class="footer-closing-overlay">
+          <p class="compliments-label reveal">With Best Compliments From</p>
+          <p class="compliments-names reveal">Sreesha and Nikhil</p>
+          <div class="lotus-divider small reveal"></div>
+          <p class="closing-note italic reveal">
+            Presence in blessings only
+          </p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
