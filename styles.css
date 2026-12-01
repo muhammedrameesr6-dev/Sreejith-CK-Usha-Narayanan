@@ -53,12 +53,13 @@ body.envelope-locked {
    =========================== */
 .yt-hidden-player {
   position: fixed;
-  left: -9999px;
-  top: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
+  right: 0;
+  bottom: 0;
+  width: 220px;
+  height: 124px;
+  opacity: 0.01;
   pointer-events: none;
+  z-index: -1;
 }
 
 .music-toggle-btn {

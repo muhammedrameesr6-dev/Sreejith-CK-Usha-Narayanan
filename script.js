@@ -102,19 +102,24 @@
 
     window.onYouTubeIframeAPIReady = () => {
       ytPlayer = new window.YT.Player('yt-music-player', {
-        height: '1',
-        width: '1',
+        height: '124',
+        width: '220',
         videoId: YT_VIDEO_ID,
         playerVars: {
           autoplay: 0,
           controls: 0,
+          mute: 0,
           loop: 1,
           playlist: YT_VIDEO_ID,
           playsinline: 1,
+          enablejsapi: 1,
+          origin: window.location.origin,
         },
         events: {
           onReady: () => {
             ytReady = true;
+            ytPlayer.unMute();
+            ytPlayer.setVolume(100);
             if (pendingPlay) {
               ytPlayer.playVideo();
               updateUI(true);
@@ -122,6 +127,8 @@
           },
           onStateChange: (event) => {
             if (event.data === window.YT.PlayerState.PLAYING) {
+              ytPlayer.unMute();
+              ytPlayer.setVolume(100);
               updateUI(true);
             } else if (
               event.data === window.YT.PlayerState.PAUSED ||
@@ -136,6 +143,8 @@
 
     const startPlayback = () => {
       if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(100);
         ytPlayer.playVideo();
         updateUI(true);
       } else {
