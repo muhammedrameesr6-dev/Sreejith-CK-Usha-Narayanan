@@ -130,7 +130,34 @@
     `;
   }
 
-  function setupEnvelope() {
+  function setupMusicPlayer() {
+    const audio = document.getElementById('bg-music');
+    const toggleBtn = document.getElementById('music-toggle-btn');
+    if (!audio || !toggleBtn) return;
+
+    const updateUI = (playing) => {
+      toggleBtn.classList.toggle('is-playing', playing);
+      toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => updateUI(true)).catch(() => updateUI(false));
+      } else {
+        audio.pause();
+        updateUI(false);
+      }
+    });
+
+    return {
+      revealAndPlay() {
+        toggleBtn.classList.remove('is-hidden');
+        audio.play().then(() => updateUI(true)).catch(() => updateUI(false));
+      },
+    };
+  }
+
+  function setupEnvelope(musicPlayer) {
     const overlay = document.getElementById('envelope-overlay');
     const openBtn = document.getElementById('open-invite-btn');
     if (!overlay || !openBtn) return;
@@ -140,6 +167,7 @@
     const openInvitation = () => {
       if (overlay.classList.contains('opening')) return;
       overlay.classList.add('opening');
+      if (musicPlayer) musicPlayer.revealAndPlay();
 
       setTimeout(() => {
         overlay.classList.add('opened');
@@ -194,7 +222,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     populateOrnaments();
     renderQrCode(document.getElementById('qr-code-container'));
-    setupEnvelope();
+    const musicPlayer = setupMusicPlayer();
+    setupEnvelope(musicPlayer);
     setupScrollReveals();
   });
 })();

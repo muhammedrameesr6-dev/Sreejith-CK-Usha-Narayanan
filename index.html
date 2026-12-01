@@ -16,6 +16,25 @@
   <!-- Ambient Desktop Backdrop -->
   <div class="ambient-backdrop" aria-hidden="true"></div>
 
+  <!-- Background Music -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/mangal-rang.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Toggle Pill -->
+  <button
+    type="button"
+    id="music-toggle-btn"
+    class="music-toggle-btn is-hidden"
+    aria-label="Toggle background music: Mangal Rang"
+    title="Mangal Rang (From Ramayana)"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-title">Mangal Rang</span>
+  </button>
+
   <!-- Full-Screen Envelope Opening Reveal -->
   <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-label="Wedding Invitation Envelope">
     <div class="envelope-stage" id="envelope-stage">
@@ -343,7 +362,7 @@
 
             <!-- Octagonal Scalloped QR Frame -->
             <a
-              href="https://maps.google.com/?q=Sreepari+Auditorium+Bovikanam+Kasaragod"
+              href="https://maps.app.goo.gl/tY3GThs5KjPd3PJy8?g_st=iw"
               target="_blank"
               rel="noopener noreferrer"
               class="qr-scallop-link reveal"
