@@ -77,82 +77,98 @@
     });
   }
 
-  function renderQrCode(container) {
-    if (!container) return;
-    const size = 21;
-    const matrix = Array.from({ length: size }, () => Array(size).fill(0));
-
-    function drawFinder(r0, c0) {
-      for (let r = 0; r < 7; r++) {
-        for (let c = 0; c < 7; c++) {
-          const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
-          const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-          matrix[r0 + r][c0 + c] = isBorder || isCenter ? 1 : 0;
-        }
-      }
-    }
-
-    drawFinder(0, 0);
-    drawFinder(0, size - 7);
-    drawFinder(size - 7, 0);
-
-    for (let i = 8; i < size - 8; i++) {
-      matrix[6][i] = i % 2 === 0 ? 1 : 0;
-      matrix[i][6] = i % 2 === 0 ? 1 : 0;
-    }
-
-    // Deterministic data pattern representing the venue URL
-    let seed = 7919;
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        const inTopLeft = r < 8 && c < 8;
-        const inTopRight = r < 8 && c >= size - 8;
-        const inBottomLeft = r >= size - 8 && c < 8;
-        if (inTopLeft || inTopRight || inBottomLeft || r === 6 || c === 6) continue;
-        seed = (seed * 16807) % 2147483647;
-        matrix[r][c] = seed % 11 < 5 ? 1 : 0;
-      }
-    }
-
-    let rects = '';
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        if (matrix[r][c]) {
-          rects += `<rect x="${c}" y="${r}" width="1" height="1" rx="0.15" fill="#5e3f67"/>`;
-        }
-      }
-    }
-
-    container.innerHTML = `
-      <svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        ${rects}
-      </svg>
-    `;
-  }
+  const YT_VIDEO_ID = 'z_e1d5_VVfw';
 
   function setupMusicPlayer() {
     const audio = document.getElementById('bg-music');
     const toggleBtn = document.getElementById('music-toggle-btn');
-    if (!audio || !toggleBtn) return;
+    if (!toggleBtn) return;
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingPlay = false;
+    let isPlaying = false;
 
     const updateUI = (playing) => {
+      isPlaying = playing;
       toggleBtn.classList.toggle('is-playing', playing);
       toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     };
 
-    toggleBtn.addEventListener('click', () => {
-      if (audio.paused) {
-        audio.play().then(() => updateUI(true)).catch(() => updateUI(false));
+    // Load YouTube IFrame API for Mangal Rang (From "Ramayana")
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+
+    window.onYouTubeIframeAPIReady = () => {
+      ytPlayer = new window.YT.Player('yt-music-player', {
+        height: '1',
+        width: '1',
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          playsinline: 1,
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            if (pendingPlay) {
+              ytPlayer.playVideo();
+              updateUI(true);
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === window.YT.PlayerState.PLAYING) {
+              updateUI(true);
+            } else if (
+              event.data === window.YT.PlayerState.PAUSED ||
+              event.data === window.YT.PlayerState.ENDED
+            ) {
+              updateUI(false);
+            }
+          },
+        },
+      });
+    };
+
+    const startPlayback = () => {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        ytPlayer.playVideo();
+        updateUI(true);
       } else {
+        pendingPlay = true;
+        if (audio) {
+          audio.play().then(() => updateUI(true)).catch(() => {});
+        }
+      }
+    };
+
+    const pausePlayback = () => {
+      pendingPlay = false;
+      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        ytPlayer.pauseVideo();
+      }
+      if (audio && !audio.paused) {
         audio.pause();
-        updateUI(false);
+      }
+      updateUI(false);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        pausePlayback();
+      } else {
+        startPlayback();
       }
     });
 
     return {
       revealAndPlay() {
         toggleBtn.classList.remove('is-hidden');
-        audio.play().then(() => updateUI(true)).catch(() => updateUI(false));
+        startPlayback();
       },
     };
   }
@@ -221,7 +237,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     populateOrnaments();
-    renderQrCode(document.getElementById('qr-code-container'));
     const musicPlayer = setupMusicPlayer();
     setupEnvelope(musicPlayer);
     setupScrollReveals();

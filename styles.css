@@ -51,6 +51,16 @@ body.envelope-locked {
 /* ===========================
    FLOATING MUSIC PILL
    =========================== */
+.yt-hidden-player {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .music-toggle-btn {
   position: fixed;
   top: 16px;

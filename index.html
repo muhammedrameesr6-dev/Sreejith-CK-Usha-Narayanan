@@ -49,8 +49,9 @@
   <!-- Ambient Desktop Backdrop -->
   <div class="ambient-backdrop" aria-hidden="true"></div>
 
-  <!-- Background Music -->
-  <audio id="bg-music" loop preload="auto">
+  <!-- Background Music (YouTube official audio fallback + optional local MP3) -->
+  <div id="yt-music-player" class="yt-hidden-player" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none">
     <source src="assets/mangal-rang.mp3" type="audio/mpeg" />
   </audio>
 
@@ -411,32 +412,6 @@
             <p class="venue-city italic reveal">
               Chettumkuzhi, Kudlu, Kerala – 671123
             </p>
-
-            <div class="lotus-divider small reveal"></div>
-
-            <!-- Octagonal Scalloped QR Frame -->
-            <a
-              href="https://maps.app.goo.gl/tY3GThs5KjPd3PJy8?g_st=iw"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="qr-scallop-link reveal"
-              aria-label="Open Shree Puri Auditorium location in Google Maps"
-            >
-              <div class="qr-scallop-frame">
-                <svg class="qr-scallop-border" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-                  <path
-                    d="M100 10C115 10 122 22 135 22C148 22 158 32 164 42C170 52 178 60 178 73C178 86 190 92 190 100C190 108 178 114 178 127C178 140 170 148 164 158C158 168 148 178 135 178C122 178 115 190 100 190C85 190 78 178 65 178C52 178 42 168 36 158C30 148 22 140 22 127C22 114 10 108 10 100C10 92 22 86 22 73C22 60 30 52 36 42C42 32 52 22 65 22C78 22 85 10 100 10Z"
-                    stroke="#f5e3cc"
-                    stroke-width="1.6"
-                    fill="rgba(104, 70, 112, 0.45)"
-                  />
-                </svg>
-                <div class="qr-inner">
-                  <div id="qr-code-container" class="qr-code-box"></div>
-                  <span class="qr-label">Scan for Location</span>
-                </div>
-              </div>
-            </a>
           </div>
         </div>
       </div>
